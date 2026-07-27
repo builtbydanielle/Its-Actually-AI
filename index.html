@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="It's Actually AI is an interactive AI literacy learning tool.">
+  <meta name="theme-color" content="#193153">
+  <title>It's Actually AI</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<div class="living-palette" aria-hidden="true">
+  <div class="palette-kaleidoscope"></div>
+  <div class="palette-wash"></div>
+</div>
+
+<div class="ambient-1"></div>
+<div class="ambient-2"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="site-header">
+  <button type="button" class="brand" onclick="activateMode('learn')" aria-label="Open Learn mode">
+    <span class="brand-copy">
+      <strong>It's Actually AI</strong>
+      <small>An Intro to AI Literacy - 2026 Edition</small>
+    </span>
+  </button>
+  <nav class="header-nav" aria-label="Primary navigation">
+    <button type="button" class="header-link" onclick="activateMode('learn')">Learn</button>
+    <button type="button" class="header-link" onclick="activateMode('flashcards')">Flashcards</button>
+    <button type="button" class="header-link" onclick="activateMode('quiz')">Quiz</button>
+    <button type="button" class="header-link" onclick="activateMode('glossary')">Glossary</button>
+  </nav>
+  <button type="button" id="reset-btn" onclick="resetProgress()">
+    <span>↺</span>
+    <span>Reset progress</span>
+  </button>
+</header>
+
+<section class="art-board" aria-labelledby="page-title">
+  <div class="fluid-mesh" aria-hidden="true">
+    <span class="fluid-orb fluid-orb-one"></span>
+    <span class="fluid-orb fluid-orb-two"></span>
+    <span class="fluid-orb fluid-orb-three"></span>
+    <span class="mesh-glow"></span>
+  </div>
+
+  <article class="glass-prism" id="glassPrism">
+    <div class="prism-content">
+      <h1 class="hero-title gradient-text" id="page-title">
+        <span class="title-line"><span class="title-inner">It's Actually</span></span>
+        <span class="title-line"><span class="title-inner">AI</span></span>
+      </h1>
+      <p class="hero-desc"><strong>Get comfortable with AI, one concept at a time.</strong><br>Learn the terminology and key concepts, test what you know, and build real understanding of artificial intelligence.</p>
+      <div class="hero-actions">
+        <button type="button" class="cta-btn" onclick="activateMode('learn')">
+          Start learning
+          <span class="cta-arrow">→</span>
+        </button>
+        <button type="button" class="text-link" onclick="activateMode('glossary')">Browse all terms</button>
+
+      </div>
+      <div class="hero-meta">
+
+      </div>
+
+      <div class="palette-picker" role="group" aria-label="Color theme">
+        <span class="palette-picker-label">Choose a theme:</span>
+        <button type="button" class="palette-choice" data-palette="auroraBlossom" aria-label="Use Aurora Blossom theme" aria-pressed="true">
+          <span class="palette-swatch" aria-hidden="true"></span>
+          <span class="palette-name">Aurora</span>
+        </button>
+        <button type="button" class="palette-choice" data-palette="arcticDepths" aria-label="Use Arctic Depths theme" aria-pressed="false">
+          <span class="palette-swatch" aria-hidden="true"></span>
+          <span class="palette-name">Arctic</span>
+        </button>
+        <button type="button" class="palette-choice" data-palette="jadeHorizon" aria-label="Use Jade Horizon theme" aria-pressed="false">
+          <span class="palette-swatch" aria-hidden="true"></span>
+          <span class="palette-name">Jade</span>
+        </button>
+        <button type="button" class="palette-choice" data-palette="roseSunrise" aria-label="Use Rosé Sunrise theme" aria-pressed="false">
+          <span class="palette-swatch" aria-hidden="true"></span>
+          <span class="palette-name">Rosé</span>
+        </button>
+        <button type="button" class="palette-choice" data-palette="slate" aria-label="Use Slate theme" aria-pressed="false">
+          <span class="palette-swatch" aria-hidden="true"></span>
+          <span class="palette-name">Slate</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="prism-lab" id="prismLab" role="group" aria-label="Learning modes">
+      <svg class="lab-lines" viewBox="0 0 520 520" aria-hidden="true">
+        <circle cx="260" cy="260" r="128"></circle>
+        <circle cx="260" cy="260" r="194"></circle>
+        <path d="M260 132 C210 146 176 178 154 220"></path>
+        <path d="M366 196 C392 224 402 252 400 284"></path>
+        <path d="M358 358 C330 382 294 395 258 394"></path>
+        <path d="M160 348 C132 316 122 280 128 246"></path>
+        <path d="M250 126 C286 122 322 132 350 152"></path>
+      </svg>
+
+      <button type="button" class="lab-core" onclick="activateMode('learn')">
+        <span class="core-orbit"></span>
+        <span class="core-label">Learn</span>
+        <strong>145</strong>
+        <small>terms</small>
+      </button>
+
+      <button type="button" class="lab-node node-learn" onclick="openFromHero('learn','basics')">
+        <span class="node-number">01</span>
+        <strong>Learn</strong>
+        <small>Start with the foundations</small>
+      </button>
+      <button type="button" class="lab-node node-flash" onclick="activateMode('flashcards')">
+        <span class="node-number">02</span>
+        <strong>Flashcards</strong>
+        <small>Study by category</small>
+      </button>
+      <button type="button" class="lab-node node-quiz" onclick="activateMode('quiz')">
+        <span class="node-number">03</span>
+        <strong>Quiz</strong>
+        <small>Test recall and meaning</small>
+      </button>
+      <button type="button" class="lab-node node-glossary" onclick="activateMode('glossary')">
+        <span class="node-number">04</span>
+        <strong>Glossary</strong>
+        <small>Search every definition</small>
+      </button>
+      <button type="button" class="lab-node node-challenge" onclick="activateMode('challenge')">
+        <span class="node-number">05</span>
+        <strong>Challenge</strong>
+        <small>Define it from memory</small>
+      </button>
+    </div>
+  </article>
+</section>
+
+<section class="workspace" aria-label="Learning workspace navigation">
+  <div class="workspace-heading">
+
+    <strong id="total-count">Loading...</strong><br>
+    <span>5 learning modes</span>
+     <span>Choose a mode</span><br>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Learning modes">
+    <button type="button" class="tab-btn active" id="tab-learn" data-tab="learn" role="tab" aria-selected="true" aria-controls="panel-learn" onclick="switchTab('learn',this)">Learn</button>
+    <button type="button" class="tab-btn" id="tab-flashcards" data-tab="flashcards" role="tab" aria-selected="false" aria-controls="panel-flashcards" onclick="switchTab('flashcards',this)">Flashcards</button>
+    <button type="button" class="tab-btn" id="tab-quiz" data-tab="quiz" role="tab" aria-selected="false" aria-controls="panel-quiz" onclick="switchTab('quiz',this)">Quiz</button>
+    <button type="button" class="tab-btn" id="tab-glossary" data-tab="glossary" role="tab" aria-selected="false" aria-controls="panel-glossary" onclick="switchTab('glossary',this)">Glossary</button>
+    <button type="button" class="tab-btn" id="tab-challenge" data-tab="challenge" role="tab" aria-selected="false" aria-controls="panel-challenge" onclick="switchTab('challenge',this)">Challenge</button>
+  </div>
+</section>
+
+<main class="container">
+<div class="stats-bar" id="stats-bar" style="display:none" aria-live="polite" aria-atomic="true">
+  <div class="stat-card"><div class="val v1" id="stat-seen">0</div><div class="lbl">Seen</div></div>
+  <div class="stat-card"><div class="val v2" id="stat-known">0</div><div class="lbl">Known</div></div>
+  <div class="stat-card"><div class="val v3" id="stat-learning">0</div><div class="lbl">Learning</div></div>
+  <div class="stat-card"><div class="val v4" id="stat-streak">0</div><div class="lbl">Streak</div></div>
+</div>
+
+<!-- ══ LEARN ══ -->
+<div class="panel active" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn" tabindex="0">
+
+  <!-- TOPIC HOME -->
+  <div id="learn-home">
+    <div class="topic-intro">What do you want to learn?</div>
+    <div class="topic-grid">
+      <button type="button" class="topic-card" onclick="openTopic('basics')">
+        <span class="topic-title">How AI Works</span>
+        <span class="topic-sub">Models, training, inference, tokens</span>
+      </button>
+      <button type="button" class="topic-card" onclick="openTopic('types')">
+        <span class="topic-title">Types of AI</span>
+        <span class="topic-sub">Generative, narrow, agentic, multimodal</span>
+      </button>
+      <button type="button" class="topic-card" onclick="openTopic('models')">
+        <span class="topic-title">Model Types</span>
+        <span class="topic-sub">LLMs, image, audio, video, embedding</span>
+      </button>
+      <button type="button" class="topic-card" onclick="openTopic('tools')">
+        <span class="topic-title">Tools &amp; Platforms</span>
+        <span class="topic-sub">ChatGPT, Claude, Gemini, local AI</span>
+      </button>
+      <button type="button" class="topic-card" onclick="openTopic('practical')">
+        <span class="topic-title">Practical Use</span>
+        <span class="topic-sub">Use cases, prompting, marketing</span>
+      </button>
+      <button type="button" class="topic-card" onclick="openTopic('ethics')">
+        <span class="topic-title">Ethics &amp; Responsibility</span>
+        <span class="topic-sub">Privacy, bias, copyright, governance</span>
+      </button>
+      <button type="button" class="topic-card wide" onclick="openTopic('tips')">
+        <span>
+          <span class="topic-title">Tips &amp; Advice</span>
+          <span class="topic-sub">Mistakes to avoid, limitations, when not to use AI</span>
+        </span>
+        <span style="font-size:18px;color:var(--theme-muted-text)" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TOPIC DETAIL VIEW -->
+  <div id="learn-detail" style="display:none">
+    <div class="learn-back-row">
+      <button type="button" class="btn" onclick="closeTopic()">← Topics</button>
+      <span class="learn-detail-label" id="learn-detail-label"></span>
+    </div>
+    <div id="learn-detail-content"></div>
+  </div>
+
+</div>
+
+<!-- ══ FLASHCARDS ══ -->
+<div class="panel" id="panel-flashcards" role="tabpanel" aria-labelledby="tab-flashcards" tabindex="0" hidden>
+  <div id="deck-select">
+    <div class="deck-intro">Choose a deck to study</div>
+    <button type="button" class="deck-all" onclick="startDeck('__all__')">
+      <span>
+        <span class="deck-all-title">All Terms</span>
+        <span class="deck-all-sub" id="all-deck-sub">145 cards · Full encyclopedia</span>
+      </span>
+      <span class="deck-all-arrow">→</span>
+    </button>
+    <div class="deck-grid" id="deck-grid"></div>
+  </div>
+  <div id="card-study" style="display:none">
+    <div class="deck-back-row">
+      <button type="button" class="btn" onclick="backToDecks()">← Decks</button>
+      <span class="deck-active-label" id="deck-active-label"></span>
+    </div>
+    <div class="card-counter" id="fc-counter">Card 1 of —</div>
+    <div class="progress-bar"><div class="progress-fill" id="fc-progress" style="width:0%"></div></div>
+    <div class="flashcard-area">
+      <button type="button" class="flashcard" id="flashcard" aria-pressed="false" aria-label="Reveal definition" onclick="flipCard()">
+        <span class="card-face card-front" aria-hidden="false">
+          <span class="card-label">Select to reveal definition</span>
+          <span class="card-term" id="fc-term">—</span>
+          <span class="card-hint" id="fc-category"></span>
+        </span>
+        <span class="card-face card-back" aria-hidden="true">
+          <span class="card-label">Definition</span>
+          <span class="card-definition" id="fc-def"></span>
+          <span class="card-category" id="fc-cat-back"></span>
+        </span>
+      </button>
+    </div>
+    <div class="fc-controls">
+      <button type="button" class="btn danger" onclick="markCard('learning')">Still Learning</button>
+      <button type="button" class="btn" onclick="nextCard()">Skip →</button>
+      <button type="button" class="btn success" onclick="markCard('known')">Got It ✓</button>
+    </div>
+    <div class="fc-controls">
+      <button type="button" class="btn" onclick="shuffleCards()">Shuffle</button>
+      <button type="button" class="btn primary" onclick="backToDecks()">← All Decks</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══ -->
+<div class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" tabindex="0" hidden>
+  <div class="quiz-score">
+    <div class="stat-card"><div class="val" style="color:var(--success)" id="q-correct">0</div><div class="lbl">Correct</div></div>
+    <div class="stat-card"><div class="val" style="color:var(--danger)" id="q-wrong">0</div><div class="lbl">Wrong</div></div>
+    <div class="stat-card"><div class="val v1" id="q-total">0</div><div class="lbl">Total</div></div>
+  </div>
+  <div class="quiz-header">
+    <div class="quiz-q-label" id="quiz-type-label">Press start</div>
+    <div class="quiz-q-text" id="quiz-question-text">Ready when you are.</div>
+  </div>
+  <div class="quiz-options" id="quiz-options"></div>
+  <div class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="fc-controls">
+    <button type="button" class="btn primary" id="quiz-next-btn" onclick="nextQuiz()">Start Quiz ↗</button>
+  </div>
+</div>
+
+<!-- ══ GLOSSARY ══ -->
+<div class="panel" id="panel-glossary" role="tabpanel" aria-labelledby="tab-glossary" tabindex="0" hidden>
+  <div class="search-wrap">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <label class="sr-only" for="glossary-search">Search terms and definitions</label>
+    <input type="text" id="glossary-search" placeholder="Search terms, definitions..." oninput="filterGlossary()">
+  </div>
+  <div class="category-filters" id="cat-filters"></div>
+  <div class="gloss-count" id="gloss-count"></div>
+  <div class="glossary-grid" id="glossary-grid"></div>
+</div>
+
+<!-- ══ CHALLENGE ══ -->
+<div class="panel" id="panel-challenge" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0" hidden>
+  <div class="streak-row">
+    <span>Streak:</span>
+    <span class="streak-num" id="challenge-streak">0</span>
+    <span>in a row</span>
+  </div>
+  <div class="challenge-wrap">
+    <div class="challenge-word" id="challenge-term">Press Next Term to begin</div>
+    <div class="challenge-cat" id="challenge-cat"></div>
+    <label class="sr-only" for="challenge-input">Write your definition from memory</label>
+    <textarea class="challenge-input" id="challenge-input" placeholder="Write your definition from memory — no peeking..." rows="4"></textarea>
+    <div class="challenge-reveal" id="challenge-reveal">
+      <div class="reveal-label">Actual definition</div>
+      <div id="challenge-answer"></div>
+    </div>
+    <div id="challenge-verdict" role="status" aria-live="polite" aria-atomic="true" style="display:none;margin-top:1rem;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:0.06em;text-align:center;padding:0.5rem 0"></div>
+  </div>
+  <div class="fc-controls" id="challenge-btn-row">
+    <button type="button" class="btn primary" onclick="revealChallenge()">Reveal Answer</button>
+  </div>
+</div>
+    <div class="footer-note">
+      <p style="font-size:24px;text-align:left; font-weight:800; padding:30px;">The Future Is Easier to Navigate When You Understand It</p>
+      <p style="text-align:left; padding:30px; font-weight:600; line-height:1.8;">Learning AI matters because it is rapidly reshaping jobs, creativity, and decision-making across the world. Understanding it gives you more agency over your future and strengthens your ability to think critically about this technology.<br><br>Having this knowledge will help you to use AI ethically, adapt to change, and make informed decisions as this technology continues to evolve at a rapid pace.</p>
+    </div>
+
+      <div class="site-notices" role="region" aria-label="Site information">
+        <details>
+          <summary>Privacy and educational information</summary>
+          <div class="site-notices-copy">
+            <p><strong>Privacy:</strong> Learning progress and theme preferences are stored only in your browser. This site does not ask for personal information or transmit your progress to its server.</p>
+            <p><strong>Educational use:</strong> This resource provides general educational information, not legal, medical, financial, or other professional advice. Important decisions should be checked with qualified professionals and current primary sources.</p>
+            <p><strong>Independent resource:</strong> Product names and trademarks belong to their respective owners. Recommendations are editorial assessments as of 2026. This resource is not sponsored by or affiliated with the companies mentioned.</p>
+          </div>
+        </details>
+      </div>
+
+    	<div class="footer-copyright">
+      <div style="text-align: center;">© 2026 Danielle D. &nbsp;- It's Actually AI - An Intro to AI Literacy - 2026&nbsp;Edition</div>
+    </div>
+
+</main><!-- /container -->
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
